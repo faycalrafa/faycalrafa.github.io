@@ -12,6 +12,7 @@ const FLASH_LIFE = 4;
 const pulse = (since: number, decay: number) => (since < 0 ? 0 : smooth(0, 0.05, since) * Math.exp(-decay * since));
 
 export class RainScene {
+  onStrike: ((pan: number) => void) | null = null;
   private layers: Layer[];
   private clouds: HTMLCanvasElement[];
   private sky = fade([52, 68, 95]);
@@ -42,6 +43,7 @@ export class RainScene {
     this.strikeX = x ?? w * side;
     this.bolt = buildBolt(w, h, this.strike, this.strikeX);
     this.nextStrike = t + mix(14, 26, hash01(this.strike, 105));
+    this.onStrike?.((this.strikeX / w) * 2 - 1);
   }
 
   splash(x: number, y: number, t: number) {

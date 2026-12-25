@@ -17,7 +17,9 @@ I'm Faycal Rafa, a project manager and software engineer in Algiers. The site ha
 
 The rain comes from BookReader, where it falls behind the text while you read. I moved it from Kotlin to TypeScript, and here it also splashes on the edges of cards. The code is in [`src/components/rain`](src/components/rain).
 
-The ghost is the GhostDesk icon, brought to life. It floats along with you, puts on glasses to read paragraphs, and has opinions. Hover over it, or click it a few times. The ghost button in the header sends it away, and the site remembers. It lives in [`src/components/ghost`](src/components/ghost).
+Click anywhere and you hear it too. The rain and thunder are made from noise in the browser, and each rumble starts with its flash. The speaker button turns the sound off.
+
+The ghost is the GhostDesk icon, brought to life. It floats along with you, puts on glasses to read paragraphs, and has opinions. Hover over it, or click it a few times. It lives in [`src/components/ghost`](src/components/ghost).
 
 If your system asks for reduced motion, the rain stands still and the ghost stays in its corner.
 
@@ -35,6 +37,7 @@ npm run dev
 | `npm run build` | Checks the types and builds the site into `dist/` |
 | `npm test` | Checks the built site: links, translations, images, facts |
 | `npm run cv:pdf` | Prints the CV pages to PDF. Needs a build and Chrome |
+| `scripts/ghostdesk-captures.sh` | Redraws the GhostDesk panel and terminal images. Needs GhostDesk, its source, gcc, ffmpeg and Chrome |
 
 Astro builds every page to plain HTML from React components written in TypeScript. Only the parts that move or respond run in the browser. Styling is Tailwind CSS.
 

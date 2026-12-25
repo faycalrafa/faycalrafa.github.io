@@ -23,6 +23,7 @@ Project specifics, kept from the previous guidelines:
 
 - Arabic uses the Cairo font, a taller line height and no letter spacing.
 - The Arabic name is always `فيصل رافة`.
+- The sidebar opens from the left, and from the right in Arabic, always on the side of its button.
 - Directional icons carry the `flip` class. Phone numbers, addresses, versions and commands carry
   `ltr` or `chip`, so punctuation does not jump in Arabic text.
 

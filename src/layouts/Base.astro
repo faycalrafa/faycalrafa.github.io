@@ -57,7 +57,7 @@ const absolute = (p: string) => new URL(p, Astro.site).toString();
     <Rain client:idle transition:persist="rain" />
     <Header client:load lang={lang} path={path} t={t.common} entries={entries(lang, t.common)} />
     <main id="main" class="flex-1"><slot /></main>
-    <Footer t={t.common} />
+    <Footer />
     <Ghost client:idle transition:persist="ghost" t={t.ghost} contactHref={`${href(lang, '/')}#contact`} />
   </body>
 </html>

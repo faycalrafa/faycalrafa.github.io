@@ -63,6 +63,7 @@
   }
   ::selection { background: rgb(143 178 242 / 0.28); }
   [dir='rtl'] .flip { transform: scaleX(-1); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 }
 
 @layer components {
@@ -135,6 +136,20 @@
     overflow: hidden;
   }
   .phone img { border-radius: 21px; display: block; width: 100%; height: auto; }
+  .teardrop { border-radius: 50% 50% 16% 50%; object-fit: cover; }
+  [dir='rtl'] .teardrop { border-radius: 50% 50% 50% 16%; }
+  .sidebar {
+    position: fixed; inset-block: 0; inset-inline: 0 auto; margin: 0; height: 100dvh; max-height: none;
+    width: min(320px, 84vw); max-width: none; padding: 0; border: 0; border-inline-end: 1px solid var(--color-line-strong);
+    background: var(--color-chrome); color: var(--color-ink); transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+  }
+  [dir='rtl'] .sidebar { transform: translateX(100%); }
+  .sidebar[open] { transform: none; }
+  @starting-style { .sidebar[open] { transform: translateX(-100%); } [dir='rtl'] .sidebar[open] { transform: translateX(100%); } }
+  .sidebar::backdrop { background: rgb(0 0 0 / 0.6); opacity: 0; transition: opacity 0.28s, overlay 0.28s allow-discrete, display 0.28s allow-discrete; }
+  .sidebar[open]::backdrop { opacity: 1; }
+  @starting-style { .sidebar[open]::backdrop { opacity: 0; } }
 }
 
 /* Arabic letters are taller and must never be squeezed together. */

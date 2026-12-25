@@ -20,6 +20,13 @@ export const ghostdesk: Dict['ghostdesk'] = {
       { name: 'Nouvelle session', body: 'Un bureau tout neuf, séparé de celui de votre ordinateur. Il se ferme proprement à la fin.' },
     ],
   },
+  host: {
+    title: 'Sur l’ordinateur que vous quittez',
+    lead: 'Un petit panneau s’occupe du partage. Si vous préférez la ligne de commande, tout marche aussi de là.',
+    panel: { name: 'Le panneau', body: 'Voyez qui est connecté, copiez le lien, faites scanner le code par un téléphone et acceptez les fichiers des appareils proches.' },
+    terminal: { name: 'Le terminal', body: 'Une commande affiche le code à scanner. Elle marche par SSH, donc même un serveur sans écran peut le faire.' },
+    note: 'Images produites par le vrai programme, avec des appareils, adresses et codes d’exemple.',
+  },
   phone: {
     title: 'Pensé pour le téléphone',
     lead: 'Un bureau sur un petit écran, ce n’est pas évident. Voici ce qui le rend supportable, et parfois amusant.',

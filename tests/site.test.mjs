@@ -93,3 +93,62 @@ test('the CV PDFs are there', () => {
     assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   }
 });
+
+const source = JSON.parse(readFileSync('tests/fixtures/cv-source.json', 'utf8'));
+const plain = (html) => text(html.replace(/<!--.*?-->/g, '')).replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+
+test('the English CV is the text Faycal wrote', () => {
+  const body = plain(page('cv'));
+  const list = [source.summary, ...source.skills.map(([name]) => name), ...source.roles, ...source.dates, ...source.points];
+  for (const line of list) assert.ok(body.includes(line), line);
+});
+
+test('skill ratings are equal in every language', () => {
+  const levels = source.skills.map(([, level]) => level);
+  for (const path of ['cv', 'fr/cv', 'ar/cv']) {
+    const found = [...page(path).matchAll(/class="cv-dots" role="img" aria-label="(\d)/g)].map((m) => Number(m[1]));
+    assert.deepEqual(found, levels, path);
+  }
+  assert.doesNotMatch(text(page('cv').match(/<main[\s\S]*<\/main>/)[0]), /GhostDesk/);
+});
+
+test('the footer has no project trivia', () => {
+  const banned = /Rain borrowed|Pluie empruntée|المطر مستعار|github\.com\/faycalrafa\/faycalrafa\.github\.io/;
+  for (const { file, html } of content) assert.doesNotMatch(html, banned, file);
+});
+
+test('WhatsApp is one tap away on every page', () => {
+  for (const { file, html } of content) {
+    const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    const link = [...header.matchAll(/<a [^>]*>/g)].map(([tag]) => tag).find((tag) => tag.includes('data-whatsapp'));
+    assert.ok(link?.includes('wa.me/213540980238'), file);
+  }
+});
+
+test('navigation leads to what I build', () => {
+  for (const { file, html } of content) {
+    const prefix = file.startsWith('ar/') ? '/ar' : file.startsWith('fr/') ? '/fr' : '';
+    const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    assert.ok(header.includes(`href="${prefix}/#build"`), file);
+    assert.match(header, /<dialog[^>]* id="site-menu"/, file);
+    for (const [nav] of header.matchAll(/<nav[\s\S]*?<\/nav>/g)) assert.doesNotMatch(nav, /href="[^"]*\/projects\/ghostdesk\/"/, file);
+  }
+});
+
+test('the home page opens with the photo', () => {
+  for (const [path, name] of [['', 'Faycal Rafa'], ['fr', 'Faycal Rafa'], ['ar', 'فيصل رافة']]) {
+    const main = page(path).split('<main')[1];
+    const img = main.match(/<img [^>]*>/);
+    assert.match(img[0], /src="\/img\/faycal\.webp"/, path);
+    assert.match(img[0], /class="[^"]*\bteardrop\b/, path);
+    assert.ok(img[0].includes(`alt="${name}"`), path);
+    assert.ok(img.index < main.indexOf('<h1'), path);
+  }
+});
+
+test('GhostDesk shows the panel and the terminal', () => {
+  for (const lang of ['', 'fr', 'ar']) {
+    const html = page(join(lang, 'projects/ghostdesk'));
+    for (const img of ['panel', 'terminal']) assert.ok(html.includes(`/img/ghostdesk/${img}.webp`), `${lang}: ${img}`);
+  }
+});

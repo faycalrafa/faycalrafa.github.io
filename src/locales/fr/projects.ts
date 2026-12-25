@@ -52,7 +52,7 @@ export const projects: Dict['projects'] = {
     'kabri-auto': {
       line: 'Catalogue et stock de pièces auto pour des acheteurs aux Émirats.',
       body: ['Kabri Auto vend des pièces auto depuis plusieurs entrepôts. Trouver la pièce exacte du constructeur et savoir si elle est en stock, c’est l’essentiel du métier.'],
-      did: ['Synchronisation des stocks de plusieurs entrepôts, sous Docker', 'Recherche rapide parmi plus de 10 000 pièces'],
+      did: ['Synchronisation des stocks de plusieurs entrepôts, sous Docker', 'Recherche rapide parmi plus de 10\u00a0000 pièces'],
     },
     instaclean: {
       line: 'Réserver un lavage auto depuis son téléphone.',

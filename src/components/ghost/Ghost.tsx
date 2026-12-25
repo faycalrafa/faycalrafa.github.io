@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dict } from '@/lib/i18n';
 import { GhostBrain, type Mood } from './brain';
 import { GhostSvg } from './GhostSvg';
-import { ghostIsOn, onGhostChange } from './presence';
 
 interface Props { t: Dict['ghost']; contactHref: string }
 interface Speech { text: string; contact: boolean; id: number }
@@ -15,12 +14,12 @@ const CONTACT_MAX = 3;
 const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)];
 
 export default function Ghost({ t, contactHref }: Props) {
-  const [on, setOn] = useState(false);
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    setOn(ghostIsOn());
-    return onGhostChange(setOn);
+    localStorage.removeItem('ghost'); // the old switch is gone; forget what it stored
+    setMounted(true);
   }, []);
-  return on ? <LiveGhost t={t} contactHref={contactHref} /> : null;
+  return mounted ? <LiveGhost t={t} contactHref={contactHref} /> : null;
 }
 
 function LiveGhost({ t, contactHref }: Props) {

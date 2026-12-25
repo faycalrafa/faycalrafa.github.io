@@ -27,6 +27,19 @@ export function GhostDesk({ lang, install, modes, downloads }: Props) {
 
       <Section title={t.modes.title} lead={t.modes.lead} say="modes">{modes}</Section>
 
+      <Section title={t.host.title} lead={t.host.lead}>
+        <div className="grid gap-5 md:grid-cols-2">
+          {[{ ...t.host.panel, img: 'panel', w: 920, h: 1360 }, { ...t.host.terminal, img: 'terminal', w: 880, h: 540 }].map((item) => (
+            <article key={item.img} className="card p-6 md:p-8">
+              <h3 className="text-xl">{item.name}</h3>
+              <p className="mt-2 text-muted">{item.body}</p>
+              <img src={`/img/ghostdesk/${item.img}.webp`} alt={item.name} width={item.w} height={item.h} loading="lazy" className="mx-auto mt-8 h-auto w-full max-w-[400px] rounded-card border border-line" />
+            </article>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-label">{t.host.note}</p>
+      </Section>
+
       <Section title={t.phone.title} lead={t.phone.lead} say="phone">
         <div className="grid gap-5 md:grid-cols-2">
           {t.phone.items.map((item) => (

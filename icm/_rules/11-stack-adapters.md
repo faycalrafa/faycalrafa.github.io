@@ -32,6 +32,7 @@ instead of copying versions or commands. On conflict, this file wins.
 | Build | `npm run build` |
 | Test (needs a build) | `npm test` |
 | Rebuild the CV PDFs (needs a build and Chrome) | `npm run cv:pdf` |
+| Redraw the GhostDesk images (needs GhostDesk, its source, gcc, ffmpeg and Chrome) | `scripts/ghostdesk-captures.sh` |
 | Link / doc check | `python3 -I icm/_tools/links.py` |
 | Size caps | `python3 -I icm/_tools/check_caps.py` |
 | ICM integrity check | `python3 -I icm/_tools/check_icm.py --require-clean-specs` |
@@ -43,7 +44,7 @@ instead of copying versions or commands. On conflict, this file wins.
 | File extensions covered by the size cap | Defaults of `icm/_tools/check_caps.py`, plus `.astro` |
 | Max source lines | `500` |
 | Generated files (never hand-edit) | `public/Faycal_Rafa_CV_2026*.pdf`, `package-lock.json` |
-| Forbidden UI patterns | Glowing shadows, neon gradients, coloured chrome. The ghost is the only blue thing on a page |
+| Forbidden UI patterns | Glowing shadows, neon gradients, coloured chrome. The ghost is the only blue thing on a page. Exception: the family name, headings and dots of the CV use its accent |
 
 ## Experience
 

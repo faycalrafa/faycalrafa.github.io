@@ -1,4 +1,5 @@
 import { bodyPath } from './GhostSvg';
+import { firstFree, overlaps, type Box } from './space';
 
 export type Mood = 'calm' | 'read' | 'happy' | 'boo' | 'umbrella' | 'poof' | 'pop' | 'sleep';
 interface Line { x: number; y: number; w: number }
@@ -31,6 +32,16 @@ export class GhostBrain {
   private cursor = { x: 0, y: 0, at: -99 };
   private lastInput = 0;
   private asleep = false;
+  /** Where to stand on a phone while reading; `dy` is measured from the top of the text. */
+  private spot: { dy: number; x: number } | null = null;
+  private nextLook = 0;
+  /** No free spot on a phone: wait half behind the screen edge and let taps through. */
+  private peek = false;
+  /** Rectangles seen at the last look: `solid` is the headline and photos, `busy` adds controls. */
+  private solid: Box[] = [];
+  private busy: Box[] = [];
+  /** Which place the bubble took last, so it does not jump between two good ones. */
+  private seat = 0;
   held = false;
   /** Extra room between the ghost and its bubble, for a trick that needs the space above. */
   headroom = 0;
@@ -46,6 +57,7 @@ export class GhostBrain {
     } else {
       this.rest.x = 0.1;
     }
+    if (innerWidth < 768) this.rest = { x: document.documentElement.dir === 'rtl' ? 0.08 : 0.92, y: 0.86 };
   }
 
   start = () => {
@@ -96,8 +108,12 @@ export class GhostBrain {
   }
 
   private still = () => {
-    this.x = innerWidth - 44;
-    this.y = innerHeight - 60;
+    this.look();
+    const corner = { x: innerWidth - 44, y: innerHeight - 60 };
+    const free = firstFree([corner], this.busy, 28);
+    this.x = free ? corner.x : innerWidth - 2;
+    this.y = corner.y;
+    this.letTapsThrough(!free);
     this.paint(0, 0);
   };
 
@@ -112,6 +128,11 @@ export class GhostBrain {
       this.hooks.sleepy();
     }
     if (!this.asleep && !this.held) this.think();
+    if (this.t > this.nextLook) {
+      this.nextLook = this.t + 0.25;
+      this.look();
+      if (!this.held) this.settle();
+    }
     const goal = this.goal();
     const pull = this.held ? 0 : 15;
     this.vx += ((goal.x - this.x) * pull - this.vx * 6) * dt;
@@ -139,7 +160,48 @@ export class GhostBrain {
     if (next && !(mouse && Math.random() < 0.3)) return this.open(next);
     this.plan = mouse ? 'follow' : 'rest';
     this.planEnds = this.t + (mouse ? 4 : 3) + Math.random() * 3;
-    if (this.plan === 'rest') this.rest = { x: Math.random() < 0.5 ? 0.05 : 0.95, y: 0.35 + Math.random() * 0.4 };
+    if (this.plan !== 'rest') return;
+    this.rest = innerWidth < 768
+      ? { x: Math.random() < 0.5 ? 0.08 : 0.92, y: 0.3 + Math.random() * 0.55 }
+      : { x: Math.random() < 0.5 ? 0.05 : 0.95, y: 0.35 + Math.random() * 0.4 };
+  }
+
+  /** Measure what the ghost must not cover. Done a few times a second, not on every frame. */
+  private look() {
+    const view = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+    const boxes = (selector: string) =>
+      [...document.querySelectorAll(selector)]
+        .filter((el) => !el.closest('.ghost-layer'))
+        .map((el) => el.getBoundingClientRect())
+        .filter((box) => box.width > 0 && overlaps(box, view));
+    this.solid = boxes('h1, [data-clear]');
+    this.busy = [...this.solid, ...boxes('a, button, input, textarea')];
+  }
+
+  /** Move the resting place along an edge when it covers something, or hide behind the edge. */
+  private settle() {
+    const w = innerWidth;
+    const h = innerHeight;
+    const phone = w < 768;
+    if (phone) this.letTapsThrough(!firstFree([this], this.busy, 23));
+    if (this.plan !== 'rest' && !phone) return;
+    this.peek = false;
+    if (firstFree([this.place()], this.busy, 28)) return;
+    if (this.plan === 'rest') {
+      const m = phone ? 30 : 48;
+      const edges = document.documentElement.dir === 'rtl' ? [m, w - m] : [w - m, m];
+      const spots = [0.86, 0.7, 0.54, 0.38, 0.24].flatMap((f) => edges.map((x) => ({ x, y: f * h })));
+      const free = firstFree(spots, this.busy, 28);
+      if (free) {
+        this.rest = { x: free.x / w, y: free.y / h };
+        return;
+      }
+    }
+    this.peek = phone;
+  }
+
+  private letTapsThrough(on: boolean) {
+    this.n.ghost.style.pointerEvents = on ? 'none' : '';
   }
 
   private pickText() {
@@ -170,6 +232,20 @@ export class GhostBrain {
     this.reading = { el, lines: lines.slice(0, MAX_LINES), index: 0, at: this.t + 0.9 };
     this.hooks.mood('read');
     this.hooks.reading(el.closest<HTMLElement>('[data-say]')?.dataset.say);
+    if (innerWidth < 768) this.findSpot(box);
+  }
+
+  /** A phone has no margin, so look for room just below or above the text. */
+  private findSpot(box: DOMRect) {
+    const rtl = document.documentElement.dir === 'rtl';
+    const edge = rtl ? 30 : innerWidth - 30;
+    const other = rtl ? innerWidth - 30 : 30;
+    const below = box.bottom + 28;
+    const above = box.top - 30;
+    const spots = [{ x: edge, y: below }, { x: edge, y: above }, { x: other, y: below }, { x: other, y: above }];
+    this.look();
+    const free = firstFree(spots, this.busy, 26);
+    this.spot = free ? { x: free.x, dy: free.y - box.top } : null;
   }
 
   private readOn() {
@@ -190,15 +266,28 @@ export class GhostBrain {
 
   private drop() {
     this.reading = null;
+    this.spot = null;
     this.n.mark.dataset.on = 'false';
   }
 
-  /** Beside the text when there is a margin, otherwise in the corner, reading from afar. */
   private goal() {
+    const at = this.place();
+    if (!this.peek) return at;
+    return { x: at.x < innerWidth / 2 ? 2 : innerWidth - 2, y: at.y };
+  }
+
+  /** Beside the text when there is a margin, otherwise along an edge. */
+  private place() {
     const w = innerWidth;
     const h = innerHeight;
     const rtl = document.documentElement.dir === 'rtl';
-    if (w < 768) return { x: rtl ? 34 : w - 34, y: h - 74 };
+    if (w < 768) {
+      if (this.reading && this.spot) {
+        const top = this.reading.el.getBoundingClientRect().top;
+        return { x: this.spot.x, y: clamp(top + this.spot.dy, 96, h - 40) };
+      }
+      return { x: clamp(this.rest.x * w, 30, w - 30), y: clamp(this.rest.y * h, 96, h - 40) };
+    }
     if (this.reading) {
       const box = this.reading.el.getBoundingClientRect();
       const line = this.reading.lines[Math.min(this.reading.index, this.reading.lines.length - 1)];
@@ -269,7 +358,19 @@ export class GhostBrain {
     bubble.style.maxWidth = `${Math.min(250, hi - lo)}px`;
     const bw = bubble.offsetWidth;
     const bh = bubble.offsetHeight;
+    const x = clamp(this.x - bw / 2, lo, hi - bw);
+    // On a phone the bubble also keeps off buttons and links, when there is room.
     const above = this.y - 44 - bh - this.headroom;
-    bubble.style.transform = `translate3d(${clamp(this.x - bw / 2, lo, hi - bw).toFixed(1)}px, ${(above > 72 ? above : this.y + 42).toFixed(1)}px, 0)`;
+    const below = this.y + 42;
+    const tops = innerWidth < 768 ? [above, below, above - 56, below + 56, above - 112, innerHeight - bh - 12] : [above, below, innerHeight - bh - 12];
+    const fits = (y: number, keep: Box[]) =>
+      y >= 72 && y + bh < innerHeight - 8 && !keep.some((o) => overlaps({ left: x, top: y, right: x + bw, bottom: y + bh }, o));
+    const pick = (keep: Box[]) => (tops[this.seat] !== undefined && fits(tops[this.seat], keep) ? this.seat : tops.findIndex((y) => fits(y, keep)));
+    let seat = innerWidth < 768 ? pick(this.busy) : pick(this.solid);
+    if (seat < 0) seat = pick(this.solid);
+    this.seat = seat < 0 ? tops.length - 1 : seat;
+    // Only a bubble with buttons needs taps; any other lets them reach the page.
+    bubble.style.pointerEvents = bubble.querySelector('button') ? 'auto' : 'none';
+    bubble.style.transform = `translate3d(${x.toFixed(1)}px, ${tops[this.seat].toFixed(1)}px, 0)`;
   }
 }

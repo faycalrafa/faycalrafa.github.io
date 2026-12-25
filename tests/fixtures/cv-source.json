@@ -1,0 +1,80 @@
+{
+ "summary": "Technical Project Manager and Software Engineer with over 7 years of experience building software, managing IT infrastructure, and updating older systems for finance and automotive companies in Algiers. I work closely with leadership and engineering teams to plan releases, keep systems running smoothly, and deliver projects on time. Fluent in Arabic, English, and French.",
+ "skills": [
+  [
+   "Go (Golang), TypeScript & Node.js",
+   5
+  ],
+  [
+   "Mobile Dev (Flutter, Kotlin & Android)",
+   5
+  ],
+  [
+   "Linux, Bash & Server Administration",
+   4
+  ],
+  [
+   "Docker, CI/CD & DevOps",
+   5
+  ],
+  [
+   "IT Project & Team Management",
+   5
+  ],
+  [
+   "SQL Databases (PostgreSQL & MySQL)",
+   5
+  ],
+  [
+   "NoSQL & Caching (MongoDB & Redis)",
+   4
+  ],
+  [
+   "Microservices, REST & WebSockets",
+   5
+  ],
+  [
+   "PHP / Laravel & Python",
+   4
+  ],
+  [
+   "Svelte, React & Next.js",
+   5
+  ]
+ ],
+ "roles": [
+  "Project Manager — SABIL Company, Algiers",
+  "Technical Lead & Senior Software Engineer — AUTOQUAL, Algiers",
+  "Senior Software Engineer — SABIL Company, Bab Ezzouar, Algiers",
+  "Technical Lead — Finnetude, Hydra, Algiers",
+  "Full-stack & Mobile Consultant — InstaClean & Kabri Auto, Algiers",
+  "Full-stack Developer — PIASSA DZ, Oued Romane, Algiers",
+  "Full-stack Developer — SARL BFLN Technologies, Oued Fayet, Algiers"
+ ],
+ "dates": [
+  "Nov 2026 – Present",
+  "Apr 2026 – Oct 2026",
+  "Apr 2025 – Feb 2026",
+  "Aug 2024 – Apr 2025",
+  "Jan 2024 – Jul 2024",
+  "Oct 2022 – Dec 2023",
+  "Jul 2019 – Sep 2022"
+ ],
+ "points": [
+  "Returned to lead project delivery, release planning, and infrastructure updates for SABIL's financial platform.",
+  "Serve as the main technical point of contact for leadership, coordinating scheduled maintenance, third-party vendors, and day-to-day operational issues.",
+  "Work closely with developers, QA, and operations teams to keep the platform reliable, compliant, and on schedule.",
+  "Led the technical operations and software setup for vehicle diagnostics, service tracking, and parts inventory across multiple locations.",
+  "Organized PostgreSQL databases, built clean APIs, and set up automated deployment pipelines so software updates rolled out smoothly across all regional service centers.",
+  "Built reliable Go backend services using MongoDB and Docker to handle financial transactions safely and keep clear, traceable audit logs.",
+  "Developed core features for the Flutter mobile app and embedded fast, lightweight Svelte web pages inside it, allowing individual services to be updated instantly without waiting for full app store releases.",
+  "Led a team of 6 developers building COSOB-regulated financial platforms (InvestMarket, ALFA+), using WebSockets so users could see live market prices and updates instantly without refreshing.",
+  "Broke down older, single-block applications into smaller independent services, making the system much more stable and easier to fix when issues came up.",
+  "Built the customer-facing Flutter mobile app for InstaClean, allowing users to easily book and order car washes from their phones.",
+  "Built a Docker-based inventory sync system across multiple warehouses and a fast search index for over 10,000 car parts, helping staff and buyers in the UAE quickly find exact OEM parts and check live stock (Kabri Auto).",
+  "Built APIs that connected directly to distributors' existing POS and front-desk software, pulling their live parts prices and availability straight into our central catalog in real time.",
+  "Automated supplier quotes, purchase orders, and low-stock alerts, cutting down manual processing time by 65%.",
+  "Rolled out and managed Linux servers for an order tracking and call center phone system, routing incoming customer calls to the right agents alongside their order history.",
+  "Built live dashboards for call center operators and automated dispatch tasks, cutting manual handling time greatly."
+ ]
+}

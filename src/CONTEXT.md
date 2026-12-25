@@ -9,13 +9,16 @@ One job: the pages, components, translations and content of the site.
   `astro.config.mjs`.
 - `data-read` marks text the ghost may read. `data-say="{key}"` on a section picks its remark from
   `ghost.says` in the locale files. `data-wet` (and `.card`) lets rain splash on an element.
-- Window events: `ghost:thunder` (lightning at `detail.x`), `ghost:presence` (shown or hidden).
+- Window events: `ghost:thunder` (lightning at `detail.x`), `sound:switch`, `sound:playing`,
+  `sound:duck`.
+- `data-clear` marks things the ghost keeps off.
 
 ## Data and state
 
 - `src/data/` holds facts without words; `src/locales/{en,fr,ar}/` holds the words. English defines
   the type, so a missing translation fails the type check.
-- `localStorage`: `ghost` (`on` or `off`) and `ghost-met` (has visited before). Nothing else is kept.
+- `localStorage`: `sound` (`off` when muted) and `ghost-met` (has visited before). Nothing else is
+  kept.
 
 ## Invariants and gotchas
 
@@ -28,6 +31,9 @@ One job: the pages, components, translations and content of the site.
   check that each PDF is still one page.
 - An effect must not return the result of a DOM call: `scrollIntoView` returns a promise in new
   Chrome versions, and React takes it for a cleanup function.
+
+- `RainSound` starts only after a click or key press, because browsers require it.
+- The English CV must equal `tests/fixtures/cv-source.json`.
 
 ## Applies
 

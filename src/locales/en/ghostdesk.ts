@@ -18,6 +18,13 @@ export const ghostdesk = {
       { name: 'New session', body: 'A fresh desktop, separate from the one on your desk. It closes cleanly when you finish.' },
     ],
   },
+  host: {
+    title: 'On the computer you leave behind',
+    lead: 'A small panel looks after sharing. If you prefer the command line, everything works from there too.',
+    panel: { name: 'The panel', body: 'See who is connected, copy the link, let a phone scan the code, and accept files from nearby devices.' },
+    terminal: { name: 'The terminal', body: 'One command prints the code to scan. It works over SSH, so a server without a screen can do it too.' },
+    note: 'Drawn by the real program with sample devices, addresses and codes.',
+  },
   phone: {
     title: 'Made to be used from a phone',
     lead: 'A desktop on a small screen is awkward. These are the parts that make it bearable, and sometimes fun.',

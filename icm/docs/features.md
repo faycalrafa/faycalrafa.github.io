@@ -9,7 +9,11 @@ Governed by [`icm/_rules/12-feature-catalog.md`](../_rules/12-feature-catalog.md
 |---|---|---|---|---|
 | Three languages | `src/locales/`, `src/lib/` | English, French and Arabic at their own addresses | Header | `active` |
 | Rain | `src/components/rain/` | BookReader's rain and lightning behind every page | All pages | `active` |
-| Ghost companion | `src/components/ghost/` | Follows the visitor, reads text, reacts, suggests contact | All pages, header switch | `active` |
+| Ghost companion | `src/components/ghost/` | Follows the visitor, reads text, reacts, suggests contact | All pages | `active` |
+| Rain sound | `src/components/rain/sound.ts` | Calm rain, with thunder timed to the lightning | All pages, header speaker button | `active` |
+| Sidebar | `src/components/site/Sidebar.tsx` | Move between pages and sections | Header menu button | `active` |
+| WhatsApp button | `src/components/site/Header.tsx` | Contact Faycal on WhatsApp from any page | Header | `active` |
+| Home photo | `src/components/ui/Portrait.tsx` | Show who the site belongs to | Home | `active` |
 | Search box | `src/components/site/Palette.tsx` | Jump to any page or project | Header, Ctrl+K | `active` |
 | Contact composer | `src/components/site/Contact.tsx` | Hand a message to WhatsApp or the mail app | Home, `#contact` | `active` |
 | Project list and pages | `src/views/Project.tsx`, `src/data/projects.ts` | Show each project, filter own and company work | `/projects/` | `active` |
@@ -28,5 +32,6 @@ Governed by [`icm/_rules/12-feature-catalog.md`](../_rules/12-feature-catalog.md
   umbrella, vanishes in a puff and comes back elsewhere.
 - **Speech:** a greeting, one remark per section, and at most three contact suggestions per visit,
   the first after about a minute.
-- **Limits:** on small screens it stays in the bottom corner. With reduced motion it does not move.
-  Hidden through the header switch, and the choice is remembered.
+- **Limits:** on small screens it moves along the free edges and beside the text, and waits
+  behind the screen edge, letting taps through, when links fill the screen. With reduced motion it
+  does not move.

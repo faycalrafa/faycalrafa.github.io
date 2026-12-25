@@ -1,5 +1,6 @@
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { duck } from '@/components/rain/soundSwitch';
 import { STORY } from '@/data/story';
 import type { Dict } from '@/lib/i18n';
 import { LANG_NAMES, LANGS, type Lang } from '@/lib/lang';
@@ -31,6 +32,12 @@ export default function Demo({ lang, t }: { lang: Lang; t: Dict['bookreader']['d
       document.removeEventListener('astro:before-swap', stop);
     };
   }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    duck(true);
+    return () => duck(false);
+  }, [playing]);
 
   const advance = useCallback(() => {
     if (index + 1 < story.length) setIndex(index + 1);

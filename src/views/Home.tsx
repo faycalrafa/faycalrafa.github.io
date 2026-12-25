@@ -1,6 +1,7 @@
 import { ArrowRight, Download } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ProjectRow } from '@/components/site/ProjectRow';
+import { Portrait } from '@/components/ui/Portrait';
 import { Phone, Section } from '@/components/ui/Section';
 import { JOBS, jobPeriod } from '@/data/jobs';
 import { projectList } from '@/data/projects';
@@ -17,7 +18,13 @@ export function Home({ lang, contact }: { lang: Lang; contact?: ReactNode; child
   return (
     <>
       <section className="wrap flex min-h-[calc(100svh-56px)] flex-col justify-center py-20" data-say="hero">
-        <p className="flex items-center gap-2.5 text-sm text-muted"><span className="size-2 rounded-full bg-ok" aria-hidden="true" />{t.status}</p>
+        <div className="flex items-center gap-4 md:gap-5">
+          <Portrait alt={dict.common.name} className="size-[72px] md:size-24" />
+          <div>
+            <p className="text-lg font-semibold leading-tight text-bright md:text-xl">{dict.common.name}</p>
+            <p className="mt-1 flex items-center gap-2.5 text-sm text-muted md:text-[15px]"><span className="size-2 shrink-0 rounded-full bg-ok" aria-hidden="true" />{t.status}</p>
+          </div>
+        </div>
         <h1 className="mt-5 max-w-[17ch] text-[40px] leading-[1.06] tracking-[-0.035em] sm:text-[56px] lg:text-[72px]">{t.title}</h1>
         <p className="mt-6 max-w-[58ch] text-base text-muted md:text-lg" data-read>{t.lead}</p>
         <div className="mt-9 flex flex-wrap gap-3">
@@ -26,7 +33,7 @@ export function Home({ lang, contact }: { lang: Lang; contact?: ReactNode; child
         </div>
       </section>
 
-      <Section title={t.own.title} lead={t.own.lead} className="!pt-8">
+      <Section id="build" title={t.own.title} lead={t.own.lead} className="!pt-8">
         <article className="card overflow-hidden" data-say="ghostdesk">
           <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
             <div className="flex flex-col p-6 md:p-10">
