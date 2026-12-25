@@ -1,0 +1,41 @@
+export const home = {
+  status: 'Project Manager at SABIL, Algiers',
+  title: 'I plan the release, and I can fix it too.',
+  lead: 'I’m Faycal, a project manager and software engineer. I’ve spent more than seven years building and running software for finance and car companies in Algiers. After hours I make GhostDesk and BookReader.',
+  ctaTalk: 'Get in touch',
+  ctaCv: 'Read my CV',
+  own: {
+    title: 'What I build after hours',
+    lead: 'Both are free, and the source is on GitHub.',
+    ghostdesk: 'Use your Linux or Windows computer from any browser or an Android phone. The picture travels straight between your devices, with no server in the middle.',
+    bookreader: 'An Android app that reads novels and books aloud, online or off. It opens your own files, reads web pages, and speaks English and Arabic.',
+    see: 'See',
+    download: 'Download',
+  },
+  work: { title: 'More projects', lead: 'Work for companies, and one more app of mine.' },
+  experience: {
+    title: 'Where I’ve worked',
+    lead: 'I started with call centre servers in 2019. Since then it has been car parts, stock trading and payments, and today I run delivery for a financial platform.',
+    full: 'Full history in my CV',
+  },
+  skills: {
+    title: 'What I work with',
+    rows: [
+      { name: 'Backend', body: 'Go, TypeScript and Node.js, PHP with Laravel, Python. REST and WebSockets, and splitting old applications into services.' },
+      { name: 'Mobile and web', body: 'Kotlin and Flutter for phones. Svelte, React and Next.js for the web.' },
+      { name: 'Data', body: 'PostgreSQL and MySQL, MongoDB and Redis.' },
+      { name: 'Servers', body: 'Linux, Bash, Docker, and pipelines that deploy without drama.' },
+      { name: 'Teams', body: 'Release planning, vendors, maintenance windows, and explaining technical things to people who have a business to run.' },
+    ],
+  },
+  contact: {
+    title: 'Write to me',
+    lead: 'A job, a project, or a bug you found in one of my apps. Arabic, English and French all work.',
+    label: 'Your message',
+    placeholder: 'Hi Faycal, I’m writing about…',
+    whatsapp: 'Send on WhatsApp',
+    email: 'Send by email',
+    note: 'This opens WhatsApp or your mail app with the text ready. Nothing is stored on this site.',
+    subject: 'Hello from your website',
+  },
+};

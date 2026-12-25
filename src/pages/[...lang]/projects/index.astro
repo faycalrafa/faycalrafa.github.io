@@ -1,0 +1,23 @@
+---
+import ProjectList, { type Row } from '@/components/site/ProjectList';
+import { projectList } from '@/data/projects';
+import Base from '@/layouts/Base.astro';
+import { getDict, href, langPaths } from '@/lib/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const { common, projects: t } = getDict(lang);
+const rows: Row[] = [
+  { name: 'GhostDesk', logo: '/img/ghostdesk/icon.svg', line: t.ghostdeskLine, years: '2026', kind: 'own', url: href(lang, '/projects/ghostdesk/') },
+  { name: 'BookReader', logo: '/img/bookreader/icon.webp', line: t.bookreaderLine, years: '2026', kind: 'own', url: href(lang, '/projects/bookreader/') },
+  ...projectList.map((p) => ({ name: p.name, logo: `/img/logos/${p.logo}.webp`, line: t.items[p.id].line, years: p.years, kind: p.kind, url: href(lang, `/projects/${p.id}/`) })),
+];
+---
+
+<Base lang={lang} title={`${t.title} · ${common.name}`} description={t.lead}>
+  <section class="wrap pt-14 md:pt-24" data-say="work">
+    <h1 class="text-4xl md:text-5xl">{t.title}</h1>
+    <p class="mt-4 text-lg text-muted" data-read>{t.lead}</p>
+    <div class="mt-10"><ProjectList client:load rows={rows} t={{ filters: t.filters, filterLabel: t.filterLabel }} /></div>
+  </section>
+</Base>

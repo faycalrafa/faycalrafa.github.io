@@ -1,0 +1,16 @@
+---
+import Contact from '@/components/site/Contact';
+import Base from '@/layouts/Base.astro';
+import { getDict, langPaths } from '@/lib/i18n';
+import { Home } from '@/views/Home';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+
+<Base lang={lang} title={t.common.siteTitle} description={t.common.siteDescription}>
+  <Home lang={lang}>
+    <Contact slot="contact" client:visible t={t.home.contact} />
+  </Home>
+</Base>

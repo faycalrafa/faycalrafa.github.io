@@ -1,0 +1,21 @@
+---
+import Downloads from '@/components/ghostdesk/Downloads';
+import Install from '@/components/ghostdesk/Install';
+import Modes from '@/components/ghostdesk/Modes';
+import Base from '@/layouts/Base.astro';
+import { getDict, langPaths } from '@/lib/i18n';
+import { GhostDesk } from '@/views/GhostDesk';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const { common, ghostdesk: t } = getDict(lang);
+const { copy, copied, copyFailed } = common;
+---
+
+<Base lang={lang} title={t.metaTitle} description={t.metaDescription} image="/img/og/ghostdesk.png">
+  <GhostDesk lang={lang}>
+    <Install slot="install" client:load t={t.install} common={{ copy, copied, copyFailed }} />
+    <Modes slot="modes" client:visible t={t.modes} />
+    <Downloads slot="downloads" client:visible t={t.downloads} />
+  </GhostDesk>
+</Base>

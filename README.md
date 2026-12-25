@@ -1,109 +1,55 @@
-# Faycal Rafa — Developer Portfolio & Projects
+# faycalrafa.github.io
 
-[![Live Site](https://img.shields.io/badge/Live%20Portfolio-faycalrafa.github.io-blue?style=flat&logo=googlechrome&logoColor=white)](https://faycalrafa.github.io)
-[![Astro 5](https://img.shields.io/badge/Astro-5.4-BC52EE?style=flat&logo=astro&logoColor=white)](https://astro.build)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.0-38BDF8?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+My personal site: **[faycalrafa.github.io](https://faycalrafa.github.io)**
 
-Personal developer portfolio and software engineering showcase for **Faycal Rafa** — Senior Software Engineer & Technical Lead.
+[![The home page: rain behind the headline, and a small blue ghost](public/img/og/home.png)](https://faycalrafa.github.io)
 
----
+I'm Faycal Rafa, a project manager and software engineer in Algiers. The site has my work, my CV, and pages for the two apps I build after hours. It is available in English, French and Arabic.
 
-## 🌐 Live Portfolio Website
+## My apps
 
-The portfolio is deployed to GitHub Pages and available at:
+| | |
+|---|---|
+| **[GhostDesk](https://faycalrafa.github.io/projects/ghostdesk/)** | Your Linux or Windows desktop, in a browser or on an Android phone. Written in C. [Source](https://github.com/faycalrafa/ghostdesk) |
+| **[BookReader](https://faycalrafa.github.io/projects/bookreader/)** | An Android app that reads books and web pages aloud. Written in Kotlin. [Source](https://github.com/faycalrafa/free-novel-reader-tts-android) |
 
-👉 **[https://faycalrafa.github.io](https://faycalrafa.github.io)**
+## The rain and the ghost
 
----
+The rain comes from BookReader, where it falls behind the text while you read. I moved it from Kotlin to TypeScript, and here it also splashes on the edges of cards. The code is in [`src/components/rain`](src/components/rain).
 
-## 🛠️ Hobby Projects
+The ghost is the GhostDesk icon, brought to life. It floats along with you, puts on glasses to read paragraphs, and has opinions. Hover over it, or click it a few times. The ghost button in the header sends it away, and the site remembers. It lives in [`src/components/ghost`](src/components/ghost).
 
-> **Status:** For now, **1 hobby project is available**, with additional hobby projects currently in active development and slated for release soon.
+If your system asks for reduced motion, the rain stands still and the ghost stays in its corner.
 
-### 1. BookReader — Native Android Novel Reader & Audio Streaming Engine
+## Run it
 
-A high-performance Android novel reader engineered from scratch in Kotlin, featuring an ergonomic Jetpack Compose Material 3 interface and an industrial-grade background audio narration engine.
+You need Node 24.
 
-* **Live Showcase & Interactive Web Demo:**  
-  [https://faycalrafa.github.io/projects/bookreader](https://faycalrafa.github.io/projects/bookreader)
-* **GitHub Repository:**  
-  [https://github.com/faycalrafa/free-novel-reader-tts-android](https://github.com/faycalrafa/free-novel-reader-tts-android)
-* **Direct APK Download:**  
-  [Download v3.4.0 APK](https://github.com/faycalrafa/free-novel-reader-tts-android/releases/download/v3.4.0/app-release.apk)
-
-#### Key Highlights & Architecture:
-* **Native TextToSpeech Engine:** Quote-aware sentence chunking and CJK punctuation splitting for conversational audio cadence.
-* **AndroidX Media3 Service:** Background `MediaSessionService` with persistent lock-screen and notification controls.
-* **Modern UI:** Jetpack Compose Material 3 with dynamic theming and fluid custom font typography.
-* **Atomic State Persistence:** Scoped Storage `AtomicFiles` preventing bookmark corruption during abrupt OS kills.
-* **Web Scraper Pipeline:** Jsoup DOM extraction with userscript support for web novels.
-
----
-
-### ⏳ Upcoming Hobby Projects
-* *More hobby projects are under active development and will be added here as they launch!*
-
----
-
-## 💼 Other Featured Projects
-
-In addition to hobby projects, the portfolio showcases commercial enterprise systems and open-source contributions:
-
-* **[PIASSA B2B Automotive Platform](https://piassa.shop/)** — Automotive spare parts B2B marketplace, VIN compatibility search engine, and supplier CRM.
-* **[SABIL Mega-App](https://sabil.dz/en/getapp/)** — High-throughput enterprise financial services and digital payment platform.
-* **[InvestMarket Backend](https://github.com/faycalrafa/InvestMarket-Backend)** — Real-time fintech stock trading and portfolio management microservices.
-* **[InstaClean](https://github.com/faycalrafa/for-instaclean)** — On-demand vehicle care dispatching mobile app with live GPS tracking.
-* **[StartingPack](https://github.com/faycalrafa/StartingPack)** — Production starter boilerplate for Svelte 5 Runes and TypeScript.
-
----
-
-## 💻 Tech Stack (Portfolio)
-
-* **Framework:** [Astro 5](https://astro.build/) (Static Site Generation / Content Collections)
-* **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-* **Language:** TypeScript
-* **Deployment:** GitHub Pages via GitHub Actions CI/CD
-
----
-
-## 🚀 Local Development
-
-To run this portfolio locally:
-
-### 1. Prerequisites
-* **Node.js** `>= 24.0.0`
-* **npm** `>= 10.0.0`
-
-### 2. Installation
 ```bash
-git clone https://github.com/faycalrafa/faycalrafa.github.io.git
-cd faycalrafa.github.io
 npm install
-```
-
-### 3. Development Server
-```bash
 npm run dev
 ```
-Open [http://localhost:4321](http://localhost:4321) in your browser.
 
-### 4. Build & Typecheck
-```bash
-# Run Astro diagnostics and type checking
-npm run check
+| Command | What it does |
+|---|---|
+| `npm run build` | Checks the types and builds the site into `dist/` |
+| `npm test` | Checks the built site: links, translations, images, facts |
+| `npm run cv:pdf` | Prints the CV pages to PDF. Needs a build and Chrome |
 
-# Build static output for production
-npm run build
+Astro builds every page to plain HTML from React components written in TypeScript. Only the parts that move or respond run in the browser. Styling is Tailwind CSS.
 
-# Preview production build locally
-npm run preview
-```
+## Where things are
 
----
+| Path | Contents |
+|---|---|
+| `src/locales/` | All text, one folder per language |
+| `src/data/` | Jobs, projects, contact details, download links |
+| `src/views/` | One component per page |
+| `src/components/` | Shared and interactive parts |
+| `icm/` | Working notes and rules for changes. Start at [`AGENTS.md`](AGENTS.md) |
 
-## 📄 License & Contact
+After changing the CV text, run `npm run build && npm run cv:pdf` so the PDFs match the page.
 
-* **Author:** Faycal Rafa
-* **Email:** [rafafaycal@gmail.com](mailto:rafafaycal@gmail.com)
-* **Website:** [https://faycalrafa.github.io](https://faycalrafa.github.io)
+## Contact
+
+[rafafaycal@gmail.com](mailto:rafafaycal@gmail.com) · [LinkedIn](https://www.linkedin.com/in/faycal-rafa-89a366249) · [WhatsApp](https://wa.me/213540980238)

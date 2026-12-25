@@ -36,6 +36,9 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Test the built site
+        run: npm test
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v4
 

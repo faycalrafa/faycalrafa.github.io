@@ -1,0 +1,78 @@
+.ghost-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; direction: ltr; }
+.ghost {
+  position: absolute; top: 0; left: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; will-change: transform;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.ghost:focus-visible { outline-offset: 8px; border-radius: 14px; }
+@media (max-width: 767px) { .ghost { width: 46px; height: 46px; margin: -23px 0 0 -23px; } }
+
+.ghost-svg { width: 100%; height: 100%; overflow: visible; display: block; transform-origin: 50% 60%; }
+.ghost-svg :is(.g-happy, .g-closed, .g-glasses, .g-mouth, .g-zzz, .g-puffs, .g-umbrella, .g-cheeks) { opacity: 0; }
+.ghost-svg :is(g, path, ellipse) { transition: opacity 0.18s; }
+.g-eyes { transform-box: fill-box; transform-origin: center; animation: ghost-blink 4.6s infinite; }
+.g-arm { transform-box: fill-box; transition: transform 0.3s; }
+.g-arm-l { transform-origin: 100% 50%; }
+.g-arm-r { transform-origin: 0% 50%; }
+.g-umbrella { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0.1); transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1), opacity 0.15s; }
+
+@keyframes ghost-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+
+/* Reading: round glasses go on. */
+[data-mood='read'] .g-glasses { opacity: 1; }
+
+/* Hover: shy and delighted. */
+[data-mood='happy'] :is(.g-happy, .g-cheeks) { opacity: 1; }
+[data-mood='happy'] :is(.g-eyes) { opacity: 0; }
+[data-mood='happy'] .ghost-svg { animation: ghost-wiggle 0.5s ease-in-out infinite; }
+[data-mood='happy'] .g-arm-l { animation: ghost-wave-l 0.36s ease-in-out infinite alternate; }
+[data-mood='happy'] .g-arm-r { animation: ghost-wave-r 0.36s ease-in-out infinite alternate; }
+@keyframes ghost-wiggle { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-4px); } }
+@keyframes ghost-wave-l { from { transform: rotate(20deg); } to { transform: rotate(62deg); } }
+@keyframes ghost-wave-r { from { transform: rotate(-20deg); } to { transform: rotate(-62deg); } }
+
+/* First click: boo, with thunder. */
+[data-mood='boo'] .g-mouth { opacity: 1; }
+[data-mood='boo'] .g-smile { opacity: 0; }
+[data-mood='boo'] .g-arm-l { transform: rotate(60deg); }
+[data-mood='boo'] .g-arm-r { transform: rotate(-60deg); }
+[data-mood='boo'] .ghost-svg { animation: ghost-boo 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes ghost-boo { 0% { transform: scale(0.7, 0.6); } 30% { transform: scale(1.7); } 75% { transform: scale(1.6) rotate(3deg); } 100% { transform: scale(1); } }
+
+/* Second click: umbrella. */
+[data-mood='umbrella'] .g-umbrella { opacity: 1; transform: scale(1); }
+[data-mood='umbrella'] .g-happy { opacity: 1; }
+[data-mood='umbrella'] .g-eyes { opacity: 0; }
+[data-mood='umbrella'] .g-arm-r { transform: rotate(-70deg); }
+
+/* Third click: gone in a puff, back somewhere else. */
+[data-mood='poof'] .ghost-svg > *:not(.g-puffs) { opacity: 0; transition-duration: 0.12s; }
+[data-mood='poof'] .g-puffs { opacity: 1; }
+[data-mood='poof'] .g-puffs circle { animation: ghost-puff 0.42s ease-out both; }
+[data-mood='pop'] .ghost-svg { animation: ghost-pop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both; }
+@keyframes ghost-puff { to { transform: rotate(var(--a)) translateX(34px) scale(0.1); opacity: 0; } }
+.g-puffs circle { transform-origin: 32px 32px; }
+@keyframes ghost-pop { from { transform: scale(0); } }
+
+[data-mood='sleep'] :is(.g-closed, .g-zzz) { opacity: 1; }
+[data-mood='sleep'] .g-eyes { opacity: 0; }
+[data-mood='sleep'] .g-zzz text { animation: ghost-zzz 2.4s ease-in-out infinite; }
+[data-mood='sleep'] .g-zzz text + text { animation-delay: 0.6s; }
+@keyframes ghost-zzz { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
+
+/* The bar BookReader puts beside the paragraph it is speaking. */
+.ghost-mark {
+  position: absolute; top: 0; left: 0; border-radius: 8px; opacity: 0; transition: opacity 0.35s;
+  background: rgb(255 255 255 / 0.035); border-inline-start: 3px solid var(--color-bright);
+}
+.ghost-mark[data-on='true'] { opacity: 1; }
+
+.ghost-bubble {
+  position: absolute; top: 0; left: 0; width: max-content; max-width: min(250px, calc(100vw - 24px));
+  padding: 9px 13px; border-radius: 12px; background: var(--color-elevated); border: 1px solid var(--color-line-strong);
+  color: var(--color-ink); font-size: 13.5px; line-height: 1.5; pointer-events: auto; will-change: transform;
+}
+.ghost-bubble > div { animation: ghost-say 0.22s ease-out; }
+@keyframes ghost-say { from { opacity: 0; transform: translateY(5px); } }
+.ghost-bubble button { min-height: 32px; padding: 0 11px; font-size: 13px; }
+@media print { .ghost-layer { display: none; } }

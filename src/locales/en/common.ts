@@ -1,0 +1,23 @@
+export const common = {
+  siteTitle: 'Faycal Rafa, project manager and software engineer',
+  siteDescription:
+    'Faycal Rafa is a project manager and software engineer in Algiers. Maker of GhostDesk, a remote desktop, and BookReader, an Android app that reads books aloud.',
+  name: 'Faycal Rafa',
+  nav: { work: 'Projects', cv: 'CV', contact: 'Contact', home: 'Home', menu: 'Menu', close: 'Close' },
+  skip: 'Skip to content',
+  language: 'Language',
+  ghostHide: 'Send the ghost away',
+  ghostShow: 'Call the ghost back',
+  palette: { open: 'Search', placeholder: 'Go to a page or project', empty: 'Nothing here by that name.', pages: 'Pages', projects: 'Projects', reach: 'Contact' },
+  footer: { made: 'Rain borrowed from BookReader. Ghost on loan from GhostDesk.', source: 'Source of this site' },
+  copy: 'Copy',
+  copied: 'Copied',
+  copyFailed: 'Select and copy',
+  source: 'Source code',
+  website: 'Website',
+  openProject: 'Open',
+  allProjects: 'All projects',
+  present: 'Present',
+  screenshotOf: 'screenshot',
+  notFound: { title: 'This page wandered off', body: 'The address may be old, or have a typo in it. The ghost has looked everywhere.', back: 'Back to the start' },
+};

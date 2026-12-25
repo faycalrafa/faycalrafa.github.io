@@ -1,0 +1,32 @@
+import type { Dict } from '../en';
+
+export const ghost: Dict['ghost'] = {
+  label: 'Le fantôme de GhostDesk. Cliquez pour jouer avec lui.',
+  greet: ['Oh, de la visite ! Je flotte avec vous.', 'Bonjour. Faites comme si je n’étais pas là.'],
+  back: ['Vous êtes revenu !', 'Ah, chouette, encore vous.'],
+  hover: ['Hi hi.', 'Ça chatouille.', 'Coucou, coucou !'],
+  boo: ['BOUH !', 'Bouh ! Le tonnerre a aidé ?'],
+  umbrella: ['Bien mieux.', 'Je suis fait de brume. La pluie me perturbe.'],
+  poof: ['Par ici !', 'Et voilà.'],
+  sleepy: ['Toujours là ? Je ferme juste les yeux.'],
+  contact: ['Vous pourriez écrire à Faycal. Il répond.', 'Un projet en tête ? Faycal aime ça.', 'Je transmets un message ?'],
+  contactYes: 'Lui écrire',
+  contactNo: 'Plus tard',
+  says: {
+    hero: ['Il a écrit ça lui-même. Moi, j’ai vérifié les virgules.'],
+    ghostdesk: ['C’est moi ! Enfin, c’est mon travail de jour.', 'Je viens de GhostDesk.'],
+    bookreader: ['La pluie, je l’ai empruntée ici.', 'Elle lit à voix haute, ça repose les yeux.'],
+    work: ['Que de pièces auto.', 'Il n’a pas chômé.'],
+    experience: ['SABIL, deux fois. C’est plutôt bon signe.'],
+    skills: ['Moi, je n’ai qu’un talent : flotter.'],
+    contact: ['Allez, dites bonjour.'],
+    modes: ['Essayez « Écran éteint ». C’est mon préféré.', 'Écran noir, fantôme au travail.'],
+    phone: ['Depuis le canapé, je suis très fort.'],
+    downloads: ['Servez-vous, c’est gratuit.'],
+    limits: ['Il a tenu à dire aussi ce qui coince.'],
+    demo: ['Lancez la lecture. Je suis le texte.', 'J’adore cette histoire. Qui a dit son nom ?'],
+    opens: ['Même les vieux formats poussiéreux.'],
+    arabic: ['J’ai dû apprendre à flotter de droite à gauche.'],
+    cv: ['Sept ans sur une page. Bien rangé.'],
+  },
+};

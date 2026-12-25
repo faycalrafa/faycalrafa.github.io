@@ -1,0 +1,18 @@
+---
+import Demo from '@/components/bookreader/Demo';
+import Version from '@/components/bookreader/Version';
+import Base from '@/layouts/Base.astro';
+import { getDict, langPaths } from '@/lib/i18n';
+import { BookReader } from '@/views/BookReader';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = getDict(lang).bookreader;
+---
+
+<Base lang={lang} title={t.metaTitle} description={t.metaDescription} image="/img/og/bookreader.png">
+  <BookReader lang={lang}>
+    <Demo slot="demo" client:visible lang={lang} t={t.demo} />
+    <Version slot="version" client:idle />
+  </BookReader>
+</Base>

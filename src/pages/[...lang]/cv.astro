@@ -1,0 +1,14 @@
+---
+import '@/styles/cv.css';
+import Base from '@/layouts/Base.astro';
+import { getDict, langPaths } from '@/lib/i18n';
+import { Cv } from '@/views/Cv';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = getDict(lang).cv;
+---
+
+<Base lang={lang} title={t.metaTitle} description={t.summary}>
+  <Cv lang={lang} />
+</Base>

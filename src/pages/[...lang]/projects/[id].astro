@@ -1,0 +1,17 @@
+---
+import { projectList } from '@/data/projects';
+import Base from '@/layouts/Base.astro';
+import { getDict, langPaths } from '@/lib/i18n';
+import { Project } from '@/views/Project';
+
+export const getStaticPaths = () =>
+  langPaths().flatMap(({ params, props }) =>
+    projectList.map((item) => ({ params: { ...params, id: item.id }, props: { ...props, item } })),
+  );
+const { lang, item } = Astro.props;
+const t = getDict(lang);
+---
+
+<Base lang={lang} title={`${item.name} · ${t.common.name}`} description={t.projects.items[item.id].line}>
+  <Project lang={lang} item={item} />
+</Base>
